@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laxmi Sharma Portfolio</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root{
+      --accent:#9bb8ff;
+      --pink:#ff66cc;
+      --bg:#0d0d0d;
+      --card:#1f1f1f;
+      --muted:#bdbdbd;
+    }
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg,#0f0f0f,#222);
+      color: #eaeaea;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Header */
+    header{
+      background:linear-gradient(90deg,#000,#121212,#000);
+      padding:24px 30px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      position:sticky;top:0;z-index:100;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .logo{font-weight:700;font-size:20px;color:var(--accent)}
+    nav a{color:inherit;text-decoration:none;margin:0 10px;padding:8px 12px;border-radius:8px;transition:0.2s}
+    nav a:hover{background:rgba(155,184,255,0.08);color:var(--accent);transform:translateY(-3px)}
+
+    /* Hero */
+    .hero{padding:70px 20px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .hero h1{font-size:44px;margin:0}
+    .hero p{color:var(--muted);margin-top:8px}
+
+    /* Sections */
+    section{max-width:1000px;margin:40px auto;padding:0 20px}
+    h2{font-size:22px;color:var(--accent);margin-bottom:18px;position:relative;padding-left:10px}
+    h2::after{content:'';position:absolute;left:0;bottom:-6px;width:60px;height:3px;background:var(--accent);border-radius:3px}
+
+    .card{background:var(--card);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+    .skill{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;background:#262626;border:1px solid rgba(255,255,255,0.02)}
+    .skill i{font-size:20px;color:var(--pink);min-width:26px;text-align:center}
+    .skill span{font-weight:600;color:#eee}
+
+    /* Projects */
+    .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .project-card{position:relative;display:block;padding:20px;border-radius:12px;background:linear-gradient(180deg,#1a1a1a,#121212);color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,0.03);overflow:hidden}
+    .project-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .tag{background:rgba(155,184,255,0.08);padding:6px 10px;border-radius:8px;color:var(--accent);font-weight:600;border:1px solid rgba(155,184,255,0.06)}
+    .project-card .popup{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) translateY(16px);background:var(--accent);color:#000;padding:8px 12px;border-radius:8px;font-weight:600;opacity:0;transition:all 0.25s}
+    .project-card:hover .popup{transform:translateX(-50%) translateY(0);opacity:1}
+    .project-card:hover{transform:scale(1.03);box-shadow:0 12px 30px rgba(155,184,255,0.08)}
+
+    /* Education */
+    .edu-grid{display:grid;gap:12px}
+    .edu-item{padding:14px;border-radius:10px;background:#171717;border:1px solid rgba(255,255,255,0.02)}
+
+    /* Certificate Section */
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.certificate-card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #333;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.certificate-card i {
+  font-size: 30px;
+  color: #ff8edb;
+  margin-bottom: 10px;
+}
+
+.certificate-card:hover {
+  transform: scale(1.05);
+  border-color: #ff8edb;
+}
+
+          /* Contact */
+        .contact-form{
+            width:100%;
+            max-width:800px;
+            margin:auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;
+            padding:15px;
+            border:none;
+            outline:none;
+            background:#272b33;
+            margin:10px 0;
+            color:white;
+            border-radius:8px;
+            font-size:16px;
+        }
+        .btn{
+            background:white;
+            color:black;
+            padding:12px 30px;
+            border-radius:8px;
+            border:none;
+            cursor:pointer;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#00aaff;
+            color:white;
+        }
+
+
+    /* responsive tweaks */
+    @media (max-width:600px){.hero h1{font-size:28px}}
+
+    /* reveal animation */
+    .reveal{opacity:0;transform:translateY(28px);transition:all 0.8s cubic-bezier(.2,.9,.3,1)}
+    .reveal.active{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Laxmi Sharma</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="hero reveal">
+      <h1>Hi, I'm <span style="color:var(--pink)">Laxmi Sharma</span></h1>
+      <p>Software Engineering Student • Web Developer • C++ & DSA Enthusiast</p>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill card"><i class="fa-brands fa-html5"></i><span>HTML</span></div>
+        <div class="skill card"><i class="fa-brands fa-css3-alt"></i><span>CSS</span></div>
+        <div class="skill card"><i class="fa-brands fa-js"></i><span>JavaScript (Basics)</span></div>
+        <div class="skill card"><i class="fa-solid fa-code"></i><span>C++ Programming</span></div>
+        <div class="skill card"><i class="fa-solid fa-database"></i><span>SQL</span></div>
+        <div class="skill card"><i class="fa-solid fa-layer-group"></i><span>Data Structures & Algorithms</span></div>
+        <div class="skill card"><i class="fa-brands fa-react"></i><span>React (learning)</span></div>
+        <div class="skill card"><i class="fa-solid fa-toolbox"></i><span>Tools: VS Code, Git,Github,   Chrome DevTools</span></div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <a class="project-card" href="index.html" target="_blank" rel="noopener noreferrer">
+          <h3>Portfolio Website</h3>
+          <p>My personal portfolio (this website) showcasing resume, projects and skills.</p>
+          <div class="project-meta"><span class="tag">Web</span><span style="color:var(--muted)">Live demo</span></div>
+          <div class="popup">HTML • CSS • JavaScript</div>
+        </a>
+
+        <a class="project-card" href="weather.html" target="_blank" rel="noopener noreferrer">
+          <h3>To‑Do List App</h3>
+          <p>Light pastel to‑do list with drag & drop and smooth animations.</p>
+          <div class="project-meta"><span class="tag">Web App</span><span style="color:var(--muted)">Interactive</span></div>
+          <div class="popup">HTML • CSS • JavaScript</div>
+        </a>
+
+        <!-- Add more projects here if you want -->
+
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2>Education</h2>
+      <div class="edu-grid">
+        <div class="edu-item card">
+          <h3>1‑Year Programming Diploma</h3>
+          <p>Future World Institute (Recognized by NIELIT)</p>
+        </div>
+        <div class="edu-item card">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>Indira Gandhi National Open University — Pursuing (07/2023 — Present)</p>
+        </div>
+        <div class="edu-item card">
+          <h3>Class 12th — Humanities</h3>
+          <p>Completed 2023 — <strong>90%</strong></p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section" id="certificates">
+  <h2><i class="fa-solid fa-certificate"></i> Certificates</h2>
+
+  <div class="certificate-grid">
+
+    <div class="certificate-card">
+      <i class="fa-solid fa-award"></i>
+      <h3>NIELIT CCC Certification</h3>
+      <p>Digital Literacy Programme</p>
+    </div>
+ </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade-in">
+        <form method="POST" action="https://formspree.io/f/movglwza">
+        <h2 class="title">Contact Me</h2>
+        <div class="contact-form">
+            <input type="text" placeholder="Full Name" name="Full Name">
+            <input type="email" placeholder="Email Address"  name="Email">
+            <input type="text" placeholder="Subject"  name="subject">
+            <textarea rows="6" placeholder="Your Message"  name="Message"></textarea>
+            <button class="btn">Send Message</button>
+        </div>
+        </form>
+    </section>    
+  
+</main>
+
+  <footer style="text-align:center;padding:22px 0;color:var(--muted)">© 2025 Laxmi Sharma</footer>
+
+  <script>
+    // reveal on scroll
+    const reveal = () => {
+      document.querySelectorAll('.reveal').forEach(el=>{
+        const top = el.getBoundingClientRect().top;
+        const winH = window.innerHeight - 80;
+        if(top < winH) el.classList.add('active');
+      })
+    }
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', reveal);
+  </script>
+</body>
+</html>
